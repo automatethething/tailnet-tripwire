@@ -9,7 +9,6 @@
 <meta property="og:title" content="Tailnet Tripwire">
 <meta property="og:description" content="A quiet alert for unexpected connections on your private network.">
 <meta name="twitter:card" content="summary">
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -48,7 +47,7 @@
     </ol>
   </section>
   <section id="quickstart" class="quick" aria-labelledby="try">
-    <div><p class="eyebrow">Install &amp; use</p><h2 id="try">See your first hit.</h2><p>You’ll need Go and <code>nc</code>. The GitHub repository is private, so sign in with an account that has access. No tailnet or notification account is needed for this local test.</p>
+    <div><p class="eyebrow">Install &amp; use</p><h2 id="try">See your first hit.</h2><p>You’ll need Go and <code>nc</code>. The GitHub repository is public and MIT-licensed. No tailnet or notification account is needed for this local test.</p>
       <p><a href="https://github.com/automatethething/tailnet-tripwire#run-it-on-a-tailnet">Deploy on Headscale or Tailscale</a><br><a href="https://github.com/automatethething/tailnet-tripwire#get-notified">Set up notifications</a></p>
     </div>
     <div class="commands">
@@ -61,6 +60,6 @@ go run . -journal</code></pre>
   </section>
   <aside class="limits"><strong>A tripwire, not a verdict.</strong> A hit is a reason to investigate, not proof of compromise. It won’t see traffic that never reaches the decoy or probes that never finish the TCP handshake.</aside>
 </main>
-<footer class="wrap footer"><span>Tailnet Tripwire</span><a href="#main">Back to top ↑</a></footer>
+<footer class="wrap footer"><span>Independent project. Not affiliated with, sponsored by, or endorsed by Tailscale Inc. or Tripwire (Fortra).</span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

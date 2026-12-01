@@ -10,6 +10,8 @@ Tailnet Tripwire is a small TCP canary for private Tailscale and Headscale netwo
 
 Use it when you want an early warning for unexpected access to a decoy, not a realistic fake service. For protocol emulation, use a honeypot such as [OpenCanary](https://github.com/thinkst/opencanary).
 
+**Independent project.** Tailnet Tripwire is not affiliated with, sponsored by, or endorsed by Tailscale Inc. or Tripwire (Fortra). “Tripwire” describes the detection technique; this project is not the Tripwire product.
+
 ## See your first hit in about a minute
 
 You'll need Go and `nc`. From the source directory, start the loopback listener:
