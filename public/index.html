@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
   <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Tailnet Tripwire</a>
-  <nav aria-label="Main navigation"><a href="#example">See an alert</a><a href="#quickstart">Quickstart</a></nav>
+  <nav aria-label="Main navigation"><a href="#example">See an alert</a><a href="#quickstart">Install &amp; use</a></nav>
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="headline">
@@ -25,7 +25,7 @@
       <p class="eyebrow">Private network monitoring</p>
       <h1 id="headline">A quiet alert when a decoy is touched.</h1>
       <p class="intro">Put a small TCP tripwire on your Headscale or Tailscale network. If someone connects to a port nobody should be using, you’ll know where to look.</p>
-      <a class="button" href="#quickstart">Try it locally <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#quickstart">Install &amp; use <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="signal" id="example">
       <figcaption><span class="dot" aria-hidden="true"></span> Example · not live activity</figcaption>
@@ -48,11 +48,15 @@
     </ol>
   </section>
   <section id="quickstart" class="quick" aria-labelledby="try">
-    <div><p class="eyebrow">Local smoke test</p><h2 id="try">See your first hit.</h2><p>Run this from your checkout. You’ll need Go and <code>nc</code>; no tailnet connection or notification account is needed.</p></div>
+    <div><p class="eyebrow">Install &amp; use</p><h2 id="try">See your first hit.</h2><p>You’ll need Go and <code>nc</code>. The GitHub repository is private, so sign in with an account that has access. No tailnet or notification account is needed for this local test.</p>
+      <p><a href="https://github.com/automatethething/tailnet-tripwire#run-it-on-a-tailnet">Deploy on Headscale or Tailscale</a><br><a href="https://github.com/automatethething/tailnet-tripwire#get-notified">Set up notifications</a></p>
+    </div>
     <div class="commands">
-      <p>Terminal 1 · Start the listener</p><pre><code>go run . -journal</code></pre>
+      <p>Terminal 1 · Clone the repo and start the listener</p><pre><code>git clone https://github.com/automatethething/tailnet-tripwire.git
+cd tailnet-tripwire
+go run . -journal</code></pre>
       <p>Terminal 2 · Make a zero-byte connection</p><pre><code>nc -z -4 localhost 22222</code></pre>
-      <p>Terminal 1 should print <code>tripwire hit:</code>.</p>
+      <p>Terminal 1 should print <code>tripwire hit:</code>. This local test does not send a phone alert.</p>
     </div>
   </section>
   <aside class="limits"><strong>A tripwire, not a verdict.</strong> A hit is a reason to investigate, not proof of compromise. It won’t see traffic that never reaches the decoy or probes that never finish the TCP handshake.</aside>
