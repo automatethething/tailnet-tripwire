@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailnet Tripwire — A quiet alert for your private network</title>
+<meta name="description" content="Run a small TCP tripwire on Headscale or Tailscale. Get a signal when someone connects to a decoy port, without collecting payloads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tailnet Tripwire">
+<meta property="og:description" content="A quiet alert for unexpected connections on your private network.">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Tailnet Tripwire</a>
+  <nav aria-label="Main navigation"><a href="#example">See an alert</a><a href="#quickstart">Quickstart</a></nav>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <p class="eyebrow">Private network monitoring</p>
+      <h1 id="headline">A quiet alert when a decoy is touched.</h1>
+      <p class="intro">Put a small TCP tripwire on your Headscale or Tailscale network. If someone connects to a port nobody should be using, you’ll know where to look.</p>
+      <a class="button" href="#quickstart">Try it locally <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="signal" id="example">
+      <figcaption><span class="dot" aria-hidden="true"></span> Example · not live activity</figcaption>
+      <div class="event"><span>14:32:08 UTC</span><strong>Connection accepted</strong><code>decoy.example · TCP 443</code></div>
+      <div class="route" aria-hidden="true">↓ <span>Trusted alert forwarder</span></div>
+      <div class="notification">
+        <p class="note-label">Example phone notification <span>now</span></p>
+        <strong>Honeypot alert</strong>
+        <p>decoy.example recorded a new connection on TCP 443.</p>
+      </div>
+      <p class="figure-note">The phone message is optional. Use your own private notification channel.</p>
+    </figure>
+  </section>
+  <section class="explain" aria-labelledby="how">
+    <p class="eyebrow" id="how">How it works</p>
+    <ol>
+      <li><strong>01 / Listen privately</strong><p>Bind an unused port on a dedicated mesh guest. There’s no real SSH or HTTPS service behind it.</p></li>
+      <li><strong>02 / Record the connection</strong><p>A completed TCP handshake creates a metadata-only event. The tripwire closes the socket without reading the payload.</p></li>
+      <li><strong>03 / Send a heads-up</strong><p>Read hits locally or forward them from a trusted collector. Keep notification credentials off the decoy.</p></li>
+    </ol>
+  </section>
+  <section id="quickstart" class="quick" aria-labelledby="try">
+    <div><p class="eyebrow">Local smoke test</p><h2 id="try">See your first hit.</h2><p>Run this from your checkout. You’ll need Go and <code>nc</code>; no tailnet connection or notification account is needed.</p></div>
+    <div class="commands">
+      <p>Terminal 1 · Start the listener</p><pre><code>go run . -journal</code></pre>
+      <p>Terminal 2 · Make a zero-byte connection</p><pre><code>nc -z -4 localhost 22222</code></pre>
+      <p>Terminal 1 should print <code>tripwire hit:</code>.</p>
+    </div>
+  </section>
+  <aside class="limits"><strong>A tripwire, not a verdict.</strong> A hit is a reason to investigate, not proof of compromise. It won’t see traffic that never reaches the decoy or probes that never finish the TCP handshake.</aside>
+</main>
+<footer class="wrap footer"><span>Tailnet Tripwire</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

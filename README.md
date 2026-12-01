@@ -1,12 +1,16 @@
 # Tailnet Tripwire
 
-**Get a signal when something connects to a port nobody should be using.**
+**Get alerted when something connects to a port nobody should be using.**
+
+> **Example phone alert:** Honeypot alert — `decoy.example` recorded a new connection on TCP 443.
+>
+> A private forwarder turns a local hit into a notification. Push delivery is optional and configured separately; the tripwire itself needs no notification credentials.
 
 Tailnet Tripwire is a small TCP canary for private Tailscale and Headscale networks. Put it on a dedicated node and pick an unused port. When a peer completes a TCP handshake, the canary closes the socket without reading application data and records the hit. It doesn't run an SSH server, serve a web page, or proxy traffic.
 
 Use it when you want an early warning for unexpected access to a decoy, not a realistic fake service. For protocol emulation, use a honeypot such as [OpenCanary](https://github.com/thinkst/opencanary).
 
-## Try it locally
+## See your first hit in about a minute
 
 You'll need Go and `nc`. From the source directory, start the loopback listener:
 
@@ -20,7 +24,7 @@ In a second terminal, connect without sending data:
 nc -z -4 localhost 22222
 ```
 
-The first terminal should print `tripwire hit:` with the UTC timestamp, source address, and destination port. Repeat connections from the same source are grouped within a one-minute window.
+In the first terminal, look for `tripwire hit:` followed by a UTC timestamp, source address, and destination port. That is the event a collector can turn into the phone alert above. Repeat connections from the same source are grouped within a one-minute window.
 
 ```sh
 go test -race ./...
